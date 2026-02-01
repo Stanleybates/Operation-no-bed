@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareFlow HMS - Hospital Management System</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <!-- Google Maps API -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDemoKeyForDevelopment&libraries=maps" async defer></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Login Page -->
+        <div id="loginPage" class="page active">
+            <div class="login-wrapper">
+                <div class="login-left">
+                    <div class="login-hero">
+                        <div class="hero-icon">🏥</div>
+                        <h2>Welcome to CareFlow HMS</h2>
+                        <p>Advanced Hospital Management System</p>
+                        <div class="hero-features">
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Real-time Bed Management</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Patient Tracking</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Appointment Scheduling</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Advanced Analytics</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="login-right">
+                    <div class="login-container">
+                        <div class="login-box">
+                            <div class="login-header">
+                                <div class="brand-icon">🔐</div>
+                                <h1>Sign In</h1>
+                                <p>Access your hospital management dashboard</p>
+                            </div>
+
+                            <form id="loginForm" class="login-form">
+                                <div class="form-group">
+                                    <label for="email">📧 Email Address</label>
+                                    <input type="email" id="email" required placeholder="admin@careflow.com">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="password">🔑 Password</label>
+                                    <input type="password" id="password" required placeholder="Enter your password">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="role">👤 Select Role</label>
+                                    <select id="role" required>
+                                        <option value="">Choose your role...</option>
+                                        <option value="admin">👨‍💼 System Administrator</option>
+                                        <option value="hospital">🏢 Hospital Staff</option>
+                                
+                                
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-block btn-large">Sign In</button>
+                            </form>
+
+                            <div class="login-divider">or</div>
+
+                            <div class="emergency-panel">
+                                <p class="emergency-title">🚨 Emergency Booking — No Login Required</p>
+                                <p class="emergency-sub">If this is an emergency, quickly submit this form and our team will be notified immediately.</p>
+                                <form id="emergencyForm" class="emergency-form">
+                                    <div class="form-row">
+                                        <input type="text" name="emg_name" placeholder="Full name (required)" required>
+                                    </div>
+                                    <div class="form-row">
+                                        <input type="tel" name="emg_phone" placeholder="Contact phone (required)" required>
+                                    </div>
+                                    <div class="form-row">
+                                        <select name="emg_hospital" id="emg_hospital">
+                                            <option value="">Any hospital (nearest)</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-row">
+                                        <input type="text" name="emg_reason" placeholder="Reason for emergency (required)" required>
+                                    </div>
+                                    <div class="form-row">
+                                        <button type="submit" class="btn btn-primary btn-block">Request Emergency Help</button>
+                                    </div>
+                                    <p class="emergency-note">By submitting, you consent to being contacted by hospital staff.</p>
+                                </form>
+                            </div>
+
+                            <div class="login-footer">
+                                <small>🔒 Your data is secure and encrypted</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emergency Page (no login) -->
+        <div id="emergencyPage" class="page">
+            <div class="emergency-container">
+                <div class="emergency-card">
+                    <div class="emergency-grid">
+                        <div class="emergency-left">
+                            <div class="emg-top">
+                                <div class="emg-status">🚨 <span id="emgStatus">Help is on the way</span></div>
+                                <h1 id="emgBigEta">--:--</h1>
+                                <p class="emg-sub">Estimated time of arrival</p>
+                            </div>
+
+                            <div class="emg-info">
+                                <div class="emg-row">
+                                    <div class="emg-label">Requester</div>
+                                    <div class="emg-value"><strong id="emgName">-</strong><div class="muted" id="emgPhone">-</div></div>
+                                </div>
+
+                                <div class="emg-row">
+                                    <div class="emg-label">Hospital</div>
+                                    <div class="emg-value" id="emgHospital">-</div>
+                                </div>
+
+                                <div class="emg-row emg-reason">
+                                    <div class="emg-label">Reason</div>
+                                    <div class="emg-value" id="emgReason">-</div>
+                                </div>
+
+                                <div class="emg-row emg-progress-row">
+                                    <div class="emg-label">Progress</div>
+                                    <div class="emg-value">
+                                        <div class="progress-wrap"><div id="emgProgress" class="progress-bar"></div></div>
+                                        <div id="emgEta" class="eta">Calculating...</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="emg-responder">
+                                <div class="responder-avatar">🚑</div>
+                                <div class="responder-info">
+                                    <div class="responder-name" id="responderName">Responder Team</div>
+                                    <div class="responder-meta" id="responderVehicle">Ambulance • Unit 3</div>
+                                </div>
+                                <div class="responder-actions">
+                                    <button id="callResponderBtn" class="btn btn-primary">Call</button>
+                                    <button id="emergencyBackBtn" class="btn btn-secondary">Back</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="emergency-right">
+                            <div id="emergencyMap" class="emergency-map"></div>
+                            <div class="map-legend">
+                                <div><span class="dot hospital"></span> Hospital</div>
+                                <div><span class="dot emergency-loc"></span> Your Location</div>
+                                <div><span class="dot ambulance"></span> Ambulance</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboardPage" class="page">
+            <div class="app-container">
+                <!-- Header -->
+                <header class="header">
+                    <div class="header-left">
+                        <div class="logo">CareFlow</div>
+                    </div>
+                    <div class="header-right">
+                        <div class="search-box">
+                            <input type="text" id="searchInput" placeholder="Search...">
+                        </div>
+                        <div class="user-menu">
+                            <span id="userName">Admin</span>
+                            <div class="avatar" id="userAvatar">A</div>
+                            <button id="logoutBtn" class="logout-btn">Logout</button>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Navigation -->
+                <nav class="navbar">
+                    <a href="#" data-page="dashboard" class="nav-link active">Dashboard</a>
+                    <a href="#" data-page="hospitals" class="nav-link">Hospitals</a>
+                    <a href="#" data-page="beds" class="nav-link">Beds</a>
+                    <a href="#" data-page="patients" class="nav-link">Patients</a>
+                    <a href="#" data-page="appointments" class="nav-link">Appointments</a>
+                    <a href="#" data-page="reports" class="nav-link">Reports</a>
+                    <a href="#" data-page="settings" class="nav-link">Settings</a>
+                </nav>
+
+                <!-- Main Content -->
+                <main class="main-content">
+                    <!-- Dashboard Section -->
+                    <section id="dashboardSection" class="section active">
+                        <div class="section-header">
+                            <h2>Dashboard</h2>
+                        </div>
+
+                        <!-- KPI Cards -->
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon">🏥</div>
+                                <div class="stat-body">
+                                    <h3>Total Hospitals</h3>
+                                    <p class="stat-value" id="totalHospitals">0</p>
+                                </div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-icon">✓</div>
+                                <div class="stat-body">
+                                    <h3>Available Beds</h3>
+                                    <p class="stat-value available" id="availableBeds">0</p>
+                                </div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-icon">●</div>
+                                <div class="stat-body">
+                                    <h3>Occupied Beds</h3>
+                                    <p class="stat-value occupied" id="occupiedBeds">0</p>
+                                </div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-icon">⏱</div>
+                                <div class="stat-body">
+                                    <h3>Avg Wait Time</h3>
+                                    <p class="stat-value" id="avgWaitTime">0 hrs</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Charts Section -->
+                        <div class="charts-grid">
+                            <div class="card">
+                                <h3>Bed Status Overview</h3>
+                                <div class="chart-container" id="bedStatusChart"></div>
+                            </div>
+
+                            <div class="card">
+                                <h3>Hospital Occupancy</h3>
+                                <div id="hospitalList" class="hospital-list"></div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity -->
+                        <div class="card">
+                            <h3>Recent Activity</h3>
+                            <div class="activity-feed" id="activityList"></div>
+                        </div>
+                    </section>
+
+                    <!-- Hospitals Section -->
+                    <section id="hospitalsSection" class="section">
+                        <div class="section-header">
+                            <h2>Hospitals</h2>
+                            <button class="btn btn-primary" id="addHospitalBtn">+ Add Hospital</button>
+                        </div>
+
+                        <div class="card">
+                            <div class="toolbar">
+                                <input type="text" id="hospitalFilter" placeholder="Search hospitals..." class="search-input">
+                            </div>
+                            <table class="table" id="hospitalsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Location</th>
+                                        <th>Total Beds</th>
+                                        <th>Available</th>
+                                        <th>Occupied</th>
+                                        <th>Occupancy %</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="hospitalsTableBody"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Beds Section -->
+                    <section id="bedsSection" class="section">
+                        <div class="section-header">
+                            <h2>Bed Management</h2>
+                            <button class="btn btn-primary" id="addBedBtn">+ Add Bed</button>
+                        </div>
+
+                        <div class="card">
+                            <div class="toolbar">
+                                <select id="hospitalFilter2" class="filter-select">
+                                    <option value="">All Hospitals</option>
+                                </select>
+                                <select id="statusFilter" class="filter-select">
+                                    <option value="">All Status</option>
+                                    <option value="available">Available</option>
+                                    <option value="occupied">Occupied</option>
+                                    <option value="reserved">Reserved</option>
+                                    <option value="maintenance">Maintenance</option>
+                                </select>
+                            </div>
+                            <div class="beds-grid" id="bedsGrid"></div>
+                        </div>
+                    </section>
+
+                    <!-- Patients Section -->
+                    <section id="patientsSection" class="section">
+                        <div class="section-header">
+                            <h2>Patients</h2>
+                            <button class="btn btn-primary" id="addPatientBtn">+ Register Patient</button>
+                        </div>
+
+                        <div class="card">
+                            <div class="toolbar">
+                                <input type="text" id="patientFilter" placeholder="Search patients..." class="search-input">
+                            </div>
+                            <table class="table" id="patientsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>ID</th>
+                                        <th>Contact</th>
+                                        <th>Hospital</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="patientsTableBody"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Appointments Section -->
+                    <section id="appointmentsSection" class="section">
+                        <div class="section-header">
+                            <h2>Appointments</h2>
+                            <button class="btn btn-primary" id="addAppointmentBtn">+ Book Appointment</button>
+                        </div>
+
+                        <div class="card">
+                            <div class="toolbar">
+                                <select id="appointmentStatusFilter" class="filter-select">
+                                    <option value="">All Status</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="confirmed">Confirmed</option>
+                                    <option value="completed">Completed</option>
+                                </select>
+                            </div>
+                            <table class="table" id="appointmentsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Patient</th>
+                                        <th>Date & Time</th>
+                                        <th>Hospital</th>
+                                        <th>Doctor</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="appointmentsTableBody"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Reports Section -->
+                    <section id="reportsSection" class="section">
+                        <div class="section-header">
+                            <h2>Reports</h2>
+                        </div>
+
+                        <div class="card">
+                            <div class="toolbar">
+                                <select id="reportType" class="filter-select">
+                                    <option value="occupancy">Occupancy Report</option>
+                                    <option value="admissions">Admissions Report</option>
+                                </select>
+                                <input type="date" id="reportStartDate" class="filter-select">
+                                <input type="date" id="reportEndDate" class="filter-select">
+                                <button class="btn btn-primary" id="generateReportBtn">Generate</button>
+                                <button class="btn btn-secondary" id="exportReportBtn">Export</button>
+                            </div>
+                            <div id="reportContainer"></div>
+                        </div>
+                    </section>
+
+                    <!-- Settings Section -->
+                    <section id="settingsSection" class="section">
+                        <div class="section-header">
+                            <h2>⚙️ Settings</h2>
+                            <p class="section-subtitle">Customize your experience</p>
+                        </div>
+
+                        <div class="settings-grid">
+                            <!-- My Account Card -->
+                            <div class="settings-card account-card">
+                                <div class="card-icon">👤</div>
+                                <div class="card-header">
+                                    <h3>My Account</h3>
+                                    <p class="card-subtitle">Your profile information</p>
+                                </div>
+                                <div class="account-info">
+                                    <div class="info-item">
+                                        <span class="info-label">📧 Email Address</span>
+                                        <span class="info-value" id="currentUserEmail">-</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">👔 Role</span>
+                                        <span class="info-value role-badge" id="currentUserRole">-</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Theme Card -->
+                            <div class="settings-card theme-card">
+                                <div class="card-icon">🎨</div>
+                                <div class="card-header">
+                                    <h3>Theme</h3>
+                                    <p class="card-subtitle">Choose your color theme</p>
+                                </div>
+                                <form id="themeForm" class="form">
+                                    <div class="form-group">
+                                        <div class="theme-options">
+                                            <label class="theme-radio">
+                                                <input type="radio" name="theme" value="light" checked>
+                                                <span class="theme-label">☀️ Light</span>
+                                            </label>
+                                            <label class="theme-radio">
+                                                <input type="radio" name="theme" value="dark">
+                                                <span class="theme-label">🌙 Dark</span>
+                                            </label>
+                                            <label class="theme-radio">
+                                                <input type="radio" name="theme" value="blue">
+                                                <span class="theme-label">💙 Blue</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary btn-apply">Apply Theme</button>
+                                </form>
+                            </div>
+
+                            <!-- System Info Card -->
+                            <div class="settings-card info-card">
+                                <div class="card-icon">ℹ️</div>
+                                <div class="card-header">
+                                    <h3>System Information</h3>
+                                    <p class="card-subtitle">Application details</p>
+                                </div>
+                                <div class="system-info">
+                                    <div class="info-row">
+                                        <span class="info-key">Version</span>
+                                        <span class="info-val">1.0</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-key">Name</span>
+                                        <span class="info-val">CareFlow HMS</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-key">Type</span>
+                                        <span class="info-val">Hospital Management</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-key">Release</span>
+                                        <span class="info-val">© 2026</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div id="modalOverlay" class="modal-overlay"></div>
+
+    <!-- Hospital Modal -->
+    <div id="hospitalModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Hospital</h2>
+                <button type="button" class="modal-close">&times;</button>
+            </div>
+            <form id="hospitalForm" class="form">
+                <div class="form-group">
+                    <label>Hospital Name</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Contact</label>
+                    <input type="tel" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Total Beds</label>
+                    <input type="number" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Add</button>
+                    <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bed Modal -->
+    <div id="bedModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Bed</h2>
+                <button type="button" class="modal-close">&times;</button>
+            </div>
+            <form id="bedForm" class="form">
+                <div class="form-group">
+                    <label>Hospital</label>
+                    <select required id="bedHospitalSelect"></select>
+                </div>
+                <div class="form-group">
+                    <label>Ward</label>
+                    <input type="text" required placeholder="e.g., ICU">
+                </div>
+                <div class="form-group">
+                    <label>Bed Number</label>
+                    <input type="text" required placeholder="e.g., A-101">
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select required>
+                        <option value="available">Available</option>
+                        <option value="occupied">Occupied</option>
+                        <option value="maintenance">Maintenance</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Add</button>
+                    <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Patient Modal -->
+    <div id="patientModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Register Patient</h2>
+                <button type="button" class="modal-close">&times;</button>
+            </div>
+            <form id="patientForm" class="form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>ID Number</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Contact</label>
+                    <input type="tel" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Register</button>
+                    <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Appointment Modal -->
+    <div id="appointmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Book Appointment</h2>
+                <button type="button" class="modal-close">&times;</button>
+            </div>
+            <form id="appointmentForm" class="form">
+                <div class="form-group">
+                    <label>Patient</label>
+                    <select required id="appointmentPatientSelect"></select>
+                </div>
+                <div class="form-group">
+                    <label>Hospital</label>
+                    <select required id="appointmentHospitalSelect"></select>
+                </div>
+                <div class="form-group">
+                    <label>Date & Time</label>
+                    <input type="datetime-local" required>
+                </div>
+                <div class="form-group">
+                    <label>Doctor</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Book</button>
+                    <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

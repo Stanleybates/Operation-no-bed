@@ -1,0 +1,320 @@
+<!-- CareFlow HMS - Theme Feature Test Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareFlow HMS - Theme Testing</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f5f5f5;
+        }
+        .test-container {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 { color: #0088CC; }
+        h2 { color: #005BA3; margin-top: 2rem; }
+        .test-item {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #f9f9f9;
+            border-left: 4px solid #0088CC;
+            border-radius: 4px;
+        }
+        .success {
+            background: #d4edda;
+            border-left-color: #2ECC71;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            border-left-color: #E74C3C;
+            color: #721c24;
+        }
+        .code {
+            background: #f4f4f4;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin: 0.5rem 0;
+            overflow-x: auto;
+        }
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+        .checklist li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        .checklist li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #2ECC71;
+            font-weight: bold;
+        }
+        button {
+            background: #0088CC;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        button:hover {
+            background: #005BA3;
+        }
+    </style>
+</head>
+<body>
+    <h1>CareFlow HMS - Theme Customization Testing Guide</h1>
+    
+    <div class="test-container">
+        <h2>Pre-Implementation Checklist</h2>
+        <ul class="checklist">
+            <li>HTML form structure created with 4 theme radio buttons</li>
+            <li>Color picker inputs added (primary and accent)</li>
+            <li>High contrast mode checkbox included</li>
+            <li>Apply Theme and Reset buttons implemented</li>
+            <li>CSS theme classes defined (light, dark, blue, green)</li>
+            <li>CSS variables set up for dynamic theming</li>
+            <li>JavaScript event listeners attached to form elements</li>
+            <li>Theme loading method implemented</li>
+            <li>Theme application method with CSS variable updates</li>
+            <li>Color adjustment function for dynamic shades</li>
+            <li>Reset theme method created</li>
+            <li>Form submission handler implemented</li>
+            <li>localStorage persistence configured</li>
+        </ul>
+    </div>
+
+    <div class="test-container">
+        <h2>Testing Scenarios</h2>
+
+        <h3>Scenario 1: Theme Switching</h3>
+        <div class="test-item">
+            <strong>Steps:</strong>
+            <ol>
+                <li>Open CareFlow HMS application</li>
+                <li>Log in with demo credentials (admin@careflow.com / admin123)</li>
+                <li>Navigate to Settings → Theme & Appearance</li>
+                <li>Select "Dark Theme" radio button</li>
+                <li>Click "Apply Theme"</li>
+                <li>Verify background colors change to dark (#1F2937)</li>
+                <li>Verify text colors change to light (#E5E7EB)</li>
+                <li>Refresh the page (F5)</li>
+                <li>Verify Dark Theme persists</li>
+            </ol>
+            <strong>Expected Result:</strong> ✓ Theme changes immediately and persists on refresh
+        </div>
+
+        <h3>Scenario 2: Custom Color Selection</h3>
+        <div class="test-item">
+            <strong>Steps:</strong>
+            <ol>
+                <li>In Settings → Theme & Appearance, select "Light Theme"</li>
+                <li>Click on Primary Color picker</li>
+                <li>Select a custom color (e.g., #FF6B6B - red)</li>
+                <li>Observe hex value updates next to picker</li>
+                <li>Click on Accent Color picker</li>
+                <li>Select a complementary color (e.g., #FFE66D - yellow)</li>
+                <li>Click "Apply Theme"</li>
+                <li>Verify buttons, headers, and links change to new primary color</li>
+                <li>Verify accent elements update to secondary color</li>
+            </ol>
+            <strong>Expected Result:</strong> ✓ Custom colors apply to UI elements and variations are generated
+        </div>
+
+        <h3>Scenario 3: High Contrast Mode</h3>
+        <div class="test-item">
+            <strong>Steps:</strong>
+            <ol>
+                <li>In Settings → Theme & Appearance, select any theme</li>
+                <li>Check "High Contrast Mode" checkbox</li>
+                <li>Click "Apply Theme"</li>
+                <li>Verify borders become darker/more prominent</li>
+                <li>Verify text appears darker</li>
+                <li>Navigate to Dashboard and other sections</li>
+                <li>Verify contrast is consistent throughout application</li>
+            </ol>
+            <strong>Expected Result:</strong> ✓ High contrast applies to all UI elements for better readability
+        </div>
+
+        <h3>Scenario 4: Reset to Default</h3>
+        <div class="test-item">
+            <strong>Steps:</strong>
+            <ol>
+                <li>Apply custom theme and colors</li>
+                <li>Click "Reset to Default" button</li>
+                <li>Verify "Light Theme" radio button becomes selected</li>
+                <li>Verify primary color input shows #0088CC</li>
+                <li>Verify accent color input shows #1ABC9C</li>
+                <li>Verify high contrast checkbox is unchecked</li>
+                <li>Verify theme is applied immediately</li>
+            </ol>
+            <strong>Expected Result:</strong> ✓ All settings reset to original healthcare colors
+        </div>
+
+        <h3>Scenario 5: Persistence Across Sessions</h3>
+        <div class="test-item">
+            <strong>Steps:</strong>
+            <ol>
+                <li>Apply Blue Theme with custom primary color #2E40AF</li>
+                <li>Click "Apply Theme"</li>
+                <li>Close the browser completely</li>
+                <li>Reopen CareFlow HMS</li>
+                <li>Go to Settings → Theme & Appearance</li>
+                <li>Verify "Blue Theme" is selected</li>
+                <li>Verify primary color shows #2E40AF</li>
+                <li>Verify high contrast setting is preserved</li>
+            </ol>
+            <strong>Expected Result:</strong> ✓ Theme persists even after closing and reopening browser
+        </div>
+
+        <h3>Scenario 6: Multi-Page Consistency</h3>
+        <div class="test-item">
+            <strong>Steps:</strong>
+            <ol>
+                <li>Apply Green Theme</li>
+                <li>Navigate to Dashboard</li>
+                <li>Verify all buttons use green color scheme</li>
+                <li>Click on Hospitals section</li>
+                <li>Verify hospital cards use theme colors</li>
+                <li>Click on Beds section</li>
+                <li>Verify bed status indicators respect theme</li>
+                <li>Check Reports section</li>
+                <li>Verify charts and buttons use theme</li>
+            </ol>
+            <strong>Expected Result:</strong> ✓ Theme colors consistent across all pages and components
+        </div>
+
+        <h3>Scenario 7: Invalid Color Handling</h3>
+        <div class="test-item">
+            <strong>Steps:</strong>
+            <ol>
+                <li>Use browser developer tools to modify primary color input to "invalid"</li>
+                <li>Try to submit the form</li>
+                <li>Observe error toast notification</li>
+                <li>Correct the color to valid hex format</li>
+                <li>Submit again</li>
+            </ol>
+            <strong>Expected Result:</strong> ✓ Invalid colors rejected with error message
+        </div>
+    </div>
+
+    <div class="test-container">
+        <h2>JavaScript Methods Verification</h2>
+        <p>Open browser console (F12) and test the following commands:</p>
+
+        <div class="code">
+// Check if app object exists
+console.log(app); // Should show CareFlowHMS instance
+
+// Test loadTheme method exists
+console.log(typeof app.loadTheme); // Should show "function"
+
+// Test applyTheme method exists
+console.log(typeof app.applyTheme); // Should show "function"
+
+// Test resetTheme method exists
+console.log(typeof app.resetTheme); // Should show "function"
+
+// Check localStorage keys
+console.log(localStorage.getItem('careflow_theme')); // Should show current theme
+console.log(localStorage.getItem('careflow_primaryColor')); // Should show hex color
+console.log(localStorage.getItem('careflow_accentColor')); // Should show hex color
+console.log(localStorage.getItem('careflow_highContrast')); // Should show true/false
+
+// Test applying a theme programmatically
+app.applyTheme('dark', '#FF6B6B', '#FFE66D', true);
+
+// Test resetting
+app.resetTheme();
+        </div>
+    </div>
+
+    <div class="test-container">
+        <h2>CSS Variables Verification</h2>
+        <p>Open browser console and check CSS variables are set:</p>
+
+        <div class="code">
+// Get computed CSS variable value
+const style = getComputedStyle(document.documentElement);
+console.log(style.getPropertyValue('--primary-color')); // Should show color value
+console.log(style.getPropertyValue('--teal-color')); // Should show color value
+console.log(style.getPropertyValue('--success-color')); // Should show green
+        </div>
+    </div>
+
+    <div class="test-container">
+        <h2>Performance Considerations</h2>
+        <ul class="checklist">
+            <li>Theme switching completes in under 100ms</li>
+            <li>No page flickering during theme transition</li>
+            <li>localStorage operations don't block UI</li>
+            <li>CSS variable updates are smooth (transitions enabled)</li>
+            <li>Color adjustment calculations are fast</li>
+            <li>No console errors during theme operations</li>
+        </ul>
+    </div>
+
+    <div class="test-container">
+        <h2>Accessibility Verification</h2>
+        <ul class="checklist">
+            <li>All form controls are keyboard accessible (Tab navigation)</li>
+            <li>Color picker input is accessible</li>
+            <li>Radio buttons are properly labeled</li>
+            <li>Checkbox is properly labeled for screen readers</li>
+            <li>Buttons have clear, descriptive text</li>
+            <li>Color contrast meets WCAG AA standards (4.5:1 minimum)</li>
+            <li>High contrast mode significantly improves readability</li>
+            <li>Theme changes don't break focus management</li>
+        </ul>
+    </div>
+
+    <div class="test-container">
+        <h2>Testing Completed Checklist</h2>
+        <form>
+            <label><input type="checkbox"> Light theme works correctly</label><br>
+            <label><input type="checkbox"> Dark theme works correctly</label><br>
+            <label><input type="checkbox"> Blue theme works correctly</label><br>
+            <label><input type="checkbox"> Green theme works correctly</label><br>
+            <label><input type="checkbox"> Custom colors apply to all elements</label><br>
+            <label><input type="checkbox"> High contrast mode works</label><br>
+            <label><input type="checkbox"> Theme persists after page refresh</label><br>
+            <label><input type="checkbox"> Theme persists after browser close/reopen</label><br>
+            <label><input type="checkbox"> Reset to default works</label><br>
+            <label><input type="checkbox"> Error handling works for invalid colors</label><br>
+            <label><input type="checkbox"> No console errors</label><br>
+            <label><input type="checkbox"> Keyboard accessibility works</label><br>
+            <label><input type="checkbox"> Color transitions are smooth</label><br>
+            <label><input type="checkbox"> All documentation is accurate</label><br>
+        </form>
+    </div>
+
+    <script>
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                if(this.checked) {
+                    this.parentElement.style.color = '#2ECC71';
+                } else {
+                    this.parentElement.style.color = 'inherit';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
